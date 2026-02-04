@@ -1,0 +1,16 @@
+[
+  {
+    "title": "Portfolio Website",
+    "description": "A modern personal portfolio built with Vite + React.",
+    "image": "/profile.png",
+    "github": "https://github.com/yourname/portfolio",
+    "demo": "https://your-portfolio.vercel.app"
+  },
+  {
+    "title": "Web3 Wallet Connector",
+    "description": "Connect wallet and sign messages using MetaMask.",
+    "image": "/wallet.png",
+    "github": "https://github.com/yourname/web3-wallet",
+    "demo": "https://wallet-demo.vercel.app"
+  }
+]

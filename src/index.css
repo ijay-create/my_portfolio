@@ -1,0 +1,451 @@
+:root {
+  --bg: #0f1724;
+  --card: #0b1320;
+  --muted: #9aa4b2;
+  --accent: #00008B;
+  --glass: rgba(255,255,255,0.04);
+}
+
+/* ---------------------------------------------------
+GLOBAL RESET
+--------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+body {
+  background: linear-gradient(180deg, #081124 0%, #061323 100%);
+  padding-top: 80px; 
+  color: #e6eef6;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.45;
+  min-height: 100vh;
+}
+
+/* ---------------------------------------------------
+LAYOUT
+--------------------------------------------------- */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------------------------------------------------
+BRAND
+--------------------------------------------------- */
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  color: #00FFFF;
+}
+
+.brand-tagline,
+.kv {
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+/* ---------------------------------------------------
+NAVBAR (fixed + glass + burger)
+--------------------------------------------------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(15, 23, 36, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  z-index: 1000;
+  padding: 16px 0;
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* NAV LINKS */
+.nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  transition: 0.3s ease;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: 0.2s ease;
+}
+
+.nav-links a:hover {
+  background: var(--glass);
+  color: #00FFFF;
+}
+
+/* BURGER MENU */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.burger .line {
+  width: 28px;
+  height: 3px;
+  background: #00FFFF;
+  border-radius: 4px;
+  transition: 0.3s ease;
+}
+
+/* burger animation */
+.line1.open {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+.line2.open {
+  opacity: 0;
+}
+.line3.open {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* MOBILE NAV */
+@media (max-width: 768px) {
+  .burger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 80px;
+    right: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px 0;
+    background: rgba(15, 23, 36, 0.97);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+  }
+
+  .nav-links.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0px);
+  }
+
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
+  }
+}
+
+/* ---------------------------------------------------
+HERO SECTION
+--------------------------------------------------- */
+.hero {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  margin-top: 60px;
+}
+
+.hero .bio {
+  flex: 1;
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.hero p {
+  color: #f6f8f8;
+  margin-bottom: 12px;
+  max-width: 60ch;
+}
+
+.profile {
+  width: 140px;
+  height: 140px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 4px solid rgba(255,255,255,0.03);
+}
+
+/* ---------------------------------------------------
+CARDS
+--------------------------------------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.card h3 {
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------------------------------------------------
+BUTTONS
+--------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 40px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 10px;
+  color: #2f10c9;
+  text-decoration: none;
+}
+
+.btn.secondary {
+  color: #00FFFF;
+  border-color: rgba(255,255,255,0.03);
+}
+
+/* ---------------------------------------------------
+FOOTER
+--------------------------------------------------- */
+.footer {
+  margin-top: 36px;
+  padding: 20px 0;
+  color: var(--muted);
+  text-align: center;
+  border-top: 1px dashed rgba(255,255,255,0.03);
+}
+
+/* ---------------------------------------------------
+CONTACT SECTION
+--------------------------------------------------- */
+
+.contact-title {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  margin-top: 60px;
+}
+
+.contact-subtext {
+  color: var(--muted);
+  margin-bottom: 25px;
+  max-width: 60ch;
+  line-height: 1.6;
+}
+
+/* CONTACT FORM CARD */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--card);
+  padding: 28px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0px 4px 18px rgba(0,0,0,0.2);
+  margin-top: 20px;
+}
+
+/* INPUT GROUP */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* INPUTS & TEXTAREA */
+.contact-form input,
+.contact-form textarea {
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  color: #e9e9f0;
+  font-size: 1rem;
+  transition: 0.2s ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--muted);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+  background: rgba(255,255,255,0.05);
+}
+
+.contact-form textarea {
+  min-height: 130px;
+  resize: none;
+}
+
+/* SUCCESS MESSAGE */
+.success-msg {
+  color: var(--accent);
+  margin-top: 5px;
+  font-size: 0.95rem;
+}
+
+/* SUCCESS ANIMATION */
+.animated-success {
+  animation: popFade 0.6s ease forwards;
+}
+
+/* -------------------------------
+   SCROLL-IN ANIMATION
+-------------------------------- */
+.contact-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.8s ease;
+}
+
+.contact-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -------------------------------
+   FLOATING LABELS
+-------------------------------- */
+.form-group.floating {
+  position: relative;
+}
+
+.form-group.floating input,
+.form-group.floating textarea {
+  padding: 18px 14px 14px;
+}
+
+.form-group.floating label {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  pointer-events: none;
+  transition: 0.2s ease;
+  background: transparent;
+}
+
+.form-group.floating input:focus + label,
+.form-group.floating textarea:focus + label,
+.form-group.floating input:not(:placeholder-shown) + label,
+.form-group.floating textarea:not(:placeholder-shown) + label {
+  top: -7px;
+  left: 10px;
+  font-size: 0.7rem;
+  color: var(--accent);
+  background: var(--card);
+  padding: 0 6px;
+}
+
+/* -------------------------------
+   LOADING SPINNER
+-------------------------------- */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top: 2px solid var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* -------------------------------
+   SUCCESS ANIMATION
+-------------------------------- */
+.animated-success {
+  animation: popFade 0.6s ease forwards;
+}
+
+@keyframes popFade {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+@keyframes popFade {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.error-msg {
+  color: #ff6b6b;
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top: 2px solid var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
